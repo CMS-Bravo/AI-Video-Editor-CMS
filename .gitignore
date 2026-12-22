@@ -9,6 +9,9 @@
 *.m4a
 *.aac
 *.flac
+assets/broll/*
+!assets/broll/.gitkeep
+assets/motion/keluaran/
 projects/*/audio/*
 projects/*/output/*
 !projects/*/audio/.gitkeep

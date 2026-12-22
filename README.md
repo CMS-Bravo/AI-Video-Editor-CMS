@@ -7,7 +7,7 @@ Ruang kerja produksi video dengan Claude: animasi dari teks dan editing rekaman.
 | `projects/` | Video animasi, satu folder per video. Mulai dari `_template/` |
 | `edit/` | Editing rekaman dengan it-reelsmaker |
 | `brands/` | Profil brand |
-| `assets/` | Musik, font, dan B-roll berlisensi |
+| `assets/` | Musik, font, B-roll, dan aset gerak CMS (`motion/`) |
 | `reels/` | Proyek Remotion, dibuat saat pertama kali dibutuhkan |
 | `.claude/skills/` | Skill khusus proyek |
 

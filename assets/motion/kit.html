@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<title>CMS Motion Kit</title>
+<script type="importmap">{"imports":{"three":"/assets/motion/node_modules/three/build/three.module.js","three/addons/":"/assets/motion/node_modules/three/examples/jsm/"}}</script>
+<style>
+@font-face{font-family:Poppins;font-weight:500;src:url(/assets/font/Poppins/Poppins-Medium.ttf)}
+@font-face{font-family:Poppins;font-weight:600;src:url(/assets/font/Poppins/Poppins-SemiBold.ttf)}
+@font-face{font-family:Poppins;font-weight:700;src:url(/assets/font/Poppins/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800;src:url(/assets/font/Poppins/Poppins-ExtraBold.ttf)}
+:root{--navy:#022B59;--blue:#0B60B4;--red:#EC462F;--light:#C4E2F4;--gray:#F1F5F9;--wa:#60B40B}
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent;overflow:hidden}
+body{width:1080px;height:1920px;font-family:Poppins;color:#fff;position:relative}
+.clip,.fill{position:absolute;inset:0}
+.abs{position:absolute}
+.tag{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:42px;line-height:1;padding:20px 44px;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%)}
+.scan{position:absolute;left:-30px;right:-30px;height:10px;border-radius:5px;background:#fff;box-shadow:0 0 26px 8px rgba(196,226,244,.85)}
+.line{position:relative;width:max-content;max-width:900px}
+.sub{position:absolute;left:0;right:0;top:1330px;display:flex;justify-content:center}
+.plate{background:var(--light);color:var(--navy);border-radius:20px;padding:18px 26px;max-width:860px;text-align:center;font-weight:700;font-size:58px;line-height:1.32;text-wrap:balance}
+.w{padding:0 9px;margin:0 -5px;border-radius:12px;display:inline-block}
+.w.on{background:var(--blue);color:#fff}
+</style>
+<body>
+<script type="module" src="/assets/motion/kit.js"></script>
+</body>
+</html>

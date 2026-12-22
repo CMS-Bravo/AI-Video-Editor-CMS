@@ -35,6 +35,10 @@ Fakta di naskah hanya berasal dari materi pengguna. Jangan memublikasikan video 
 - Akar proyek adalah akar repo. Pengaturannya di `it-reelsmaker.json`.
 - `reels/` sengaja belum dibuat: `kit.py new reels` menolak folder yang sudah berisi file.
 
+## Aset gerak CMS
+
+`assets/motion/` berisi judul, transisi, subtitle, penutup, dan objek 3D bermerek CMS. Pakai ini dulu sebelum membuat elemen baru; caranya di `assets/motion/README.md`.
+
 ## Persiapan
 
 ```bash

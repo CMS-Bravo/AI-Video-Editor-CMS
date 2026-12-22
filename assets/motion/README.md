@@ -1,0 +1,67 @@
+# CMS Motion Kit
+
+Aset gerak bermerek CMS untuk video vertikal 1080×1920. Konsepnya **Scan & Cetak**: teks dan foto muncul di belakang garis cahaya pemindai, daftar keluar seperti lembar kertas, dan pergantian adegan memakai kertas atau kilatan scan.
+
+Warna, font, dan logo mengikuti `brands/cms/`. Teks bisa diganti tanpa menyentuh kode.
+
+## Persiapan
+
+```bash
+npm install --prefix assets/motion
+```
+
+Perlu juga `ffmpeg` dan Playwright dengan Chromium.
+
+## Isi
+
+| Klip | Fungsi |
+|---|---|
+| `latar` | Latar biru bergerak |
+| `hook` | Judul pembuka dua baris |
+| `kata-belakang` | Kata raksasa di belakang mesin atau orang |
+| `label` | Penanda topik |
+| `nama-orang` | Nama dan peran pembicara |
+| `angka` | Angka yang menghitung naik |
+| `layanan` | Daftar dengan ikon |
+| `bingkai-foto` | Bingkai untuk foto asli |
+| `mesin-asli` | Foto mesin PNG transparan |
+| `transisi-kertas`, `transisi-scan` | Pergantian adegan; potong gambar di tengah durasi |
+| `logo`, `penutup` | Logo dan kartu WhatsApp |
+| `subtitle` | Kata yang sedang diucapkan disorot biru |
+| `3d-mesin`, `3d-toner`, `3d-kertas`, `3d-kunci` | Objek 3D tanpa merek pabrikan |
+
+## Pakai
+
+Jalankan dari akar repo. Hasil masuk ke `assets/motion/keluaran/`, yang tidak ikut Git.
+
+```bash
+# Lihat semua klip dan pengaturannya
+node assets/motion/render.cjs daftar
+
+# Satu klip berlatar transparan, untuk CapCut atau Premiere (.mov) atau Remotion (.webm)
+node assets/motion/render.cjs label assets/motion/keluaran/label.mov --props '{"teks":"Tips Perawatan"}'
+
+# Subtitle dari berkas SRT
+node assets/motion/render.cjs subtitle assets/motion/keluaran/subtitle.mov --srt projects/<nama>/output/<nama>.srt
+
+# Gambar diam transparan di detik tertentu
+node assets/motion/render.cjs 3d-toner assets/motion/keluaran/toner.png --saat 1.5
+
+# Video utuh dari susunan klip
+node assets/motion/render.cjs assets/motion/contoh.json assets/motion/keluaran/contoh.mp4
+```
+
+`.mp4` tidak mendukung transparansi, jadi pakai hanya bila susunannya memuat `latar`.
+
+`contoh.json` memerlukan dua foto di `assets/broll/` dari folder `01_Mesin-Produk` di Drive:
+
+| File | Asal di Drive |
+|---|---|
+| `panel-mesin.jpg` | `MS03-Mesin Fotocopy Xerox_.jpg` |
+| `mesin-3060.png` | `Mesin Fotocopy Fuji Xerox Populer - Docu Centre 3060.png` |
+
+## Batas
+
+- Subtitle dari SRT membagi waktu per kata menurut panjang kata, bukan ucapan sebenarnya.
+- Kit tidak memuat musik atau efek suara.
+- `angka` dan teks lain hanya boleh berisi fakta yang sudah dikonfirmasi.

@@ -1,0 +1,29 @@
+[
+  { "klip": "latar", "mulai": 0, "dur": 21 },
+
+  { "klip": "hook", "mulai": 0.1, "dur": 3.2, "props": { "kecil": "Mesin fotocopy", "besar": "Macet lagi?" } },
+  { "klip": "bingkai-foto", "mulai": 0.7, "dur": 2.6, "props": { "foto": "assets/broll/panel-mesin.jpg", "y": 690, "h": 600 } },
+
+  { "klip": "kata-belakang", "mulai": 3.3, "dur": 5, "props": { "kata": "SERVICE", "y": 200, "jarak": 190 } },
+  { "klip": "3d-mesin", "mulai": 3.3, "dur": 5, "props": { "y": 430, "x": 40 } },
+
+  { "klip": "label", "mulai": 8.4, "dur": 4.4, "props": { "teks": "Satu vendor" } },
+  { "klip": "layanan", "mulai": 8.4, "dur": 4.4 },
+
+  { "klip": "kata-belakang", "mulai": 12.7, "dur": 3.7, "props": { "kata": "SEWA", "y": 230 } },
+  { "klip": "mesin-asli", "mulai": 12.9, "dur": 3.5, "props": { "foto": "assets/broll/mesin-3060.png", "y": 600 } },
+
+  { "klip": "penutup", "mulai": 16.3, "dur": 4.7 },
+
+  { "klip": "transisi-kertas", "mulai": 2.8 },
+  { "klip": "transisi-scan", "mulai": 7.95 },
+  { "klip": "transisi-scan", "mulai": 12.35 },
+  { "klip": "transisi-kertas", "mulai": 15.8 },
+
+  { "klip": "subtitle", "mulai": 0, "dur": 16, "props": { "y": 1350, "baris": [
+    { "mulai": 0.9, "selesai": 2.95, "teks": "Pekerjaan kantor jadi ikut tertunda." },
+    { "mulai": 3.9, "selesai": 7.9, "teks": "Teknisi kami bantu cek kondisi mesin Anda." },
+    { "mulai": 8.8, "selesai": 12.2, "teks": "Sewa, jual, service, dan sparepart dalam satu vendor." },
+    { "mulai": 13.2, "selesai": 15.9, "teks": "Kami bantu pilih unit yang sesuai." }
+  ] } }
+]
