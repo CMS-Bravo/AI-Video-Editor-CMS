@@ -1,0 +1,28 @@
+# Media: simpan di Google Drive, bukan di Git
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+projects/*/audio/*
+projects/*/output/*
+!projects/*/audio/.gitkeep
+!projects/*/output/.gitkeep
+
+# Skill pihak ketiga: belum ada izin/lisensi untuk dipublikasikan.
+# Hapus baris ini setelah izin dari pembuatnya jelas.
+.claude/skills/konten-animasi*/
+
+# Lingkungan dan rahasia
+.venv/
+__pycache__/
+node_modules/
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store

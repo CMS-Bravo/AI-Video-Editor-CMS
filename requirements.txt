@@ -1,0 +1,10 @@
+# Dibutuhkan konten-animasi (render HTML ke MP4).
+# Versi Playwright disamakan dengan browser bawaan sesi cloud.
+# Di komputer sendiri, jalankan juga: playwright install chromium
+playwright==1.63.0
+Pillow
+
+# Dibutuhkan it-reelsmaker untuk transkripsi dan deteksi wajah.
+# Aktifkan saat mulai mengedit rekaman:
+# faster-whisper
+# opencv-python-headless
