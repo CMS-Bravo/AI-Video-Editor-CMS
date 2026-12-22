@@ -30,6 +30,34 @@ Perlu juga `ffmpeg` dan Playwright dengan Chromium.
 | `subtitle` | Kata yang sedang diucapkan disorot biru |
 | `3d-mesin`, `3d-toner`, `3d-kertas`, `3d-kunci` | Objek 3D tanpa merek pabrikan |
 
+## Gaya
+
+Enam template dengan isi adegan yang sama. Pilih satu per video.
+
+| Gaya | Tampilan | Gerak | Cocok untuk |
+|---|---|---|---|
+| `scan` | Biru dengan cahaya pemindai, aksen kuning | Teks muncul di belakang garis scan | Profil perusahaan, info layanan |
+| `stiker` | Judul kuning miring, stiker putih, label merah, seperti story CMS | Memantul masuk | Promo, tips singkat |
+| `kertas` | Kertas sobek, selotip, stabilo kuning | Patah-patah seperti stop-motion | Edukasi, perbandingan, cerita |
+| `blueprint` | Gambar garis di kertas teknik navy | Garis tergambar sendiri | Cara kerja mesin, tips perawatan |
+| `panel` | Layar sentuh mesin fotocopy | Tombol ditekan, centang muncul | Langkah sewa, panduan memilih |
+| `blok` | Bidang kuning, biru, navy, dengan huruf raksasa | Blok bergeser cepat | Hook kuat, pengumuman |
+
+Klip tiap gaya: `<gaya>-latar`, `-hook`, `-objek`, `-poin`, `-penutup`, `-transisi`, `-subtitle`. Teks diganti lewat `props`, sama untuk semua gaya:
+
+| Klip | Props |
+|---|---|
+| `hook` | `kecil`, `besar`, `sorot` (kata yang diberi aksen) |
+| `objek` | `label`, `tanya`, `sorotTanya`, `model` (`copier`, `toner`, `paper`, `wrench`) atau `foto` |
+| `poin` | `judul`, `keterangan`, `butir`: tiga pasang `["ikon", "teks"]` |
+| `penutup` | `tag`, `ajakan`, `wa`, `situs` |
+
+```bash
+# Render contoh semua gaya, atau sebutkan namanya
+assets/motion/pratinjau.sh
+assets/motion/pratinjau.sh kertas blok
+```
+
 ## Pakai
 
 Jalankan dari akar repo. Hasil masuk ke `assets/motion/keluaran/`, yang tidak ikut Git.

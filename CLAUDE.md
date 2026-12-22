@@ -37,7 +37,7 @@ Fakta di naskah hanya berasal dari materi pengguna. Jangan memublikasikan video 
 
 ## Aset gerak CMS
 
-`assets/motion/` berisi judul, transisi, subtitle, penutup, dan objek 3D bermerek CMS. Pakai ini dulu sebelum membuat elemen baru; caranya di `assets/motion/README.md`.
+`assets/motion/` berisi judul, transisi, subtitle, penutup, dan objek 3D bermerek CMS. Pakai ini dulu sebelum membuat elemen baru; caranya di `assets/motion/README.md`. Ada enam gaya (`scan`, `stiker`, `kertas`, `blueprint`, `panel`, `blok`); pengguna memilih satu per video.
 
 ## Persiapan
 

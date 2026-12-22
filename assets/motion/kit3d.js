@@ -2,6 +2,9 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 
 const C = { navy: 0x022b59, blue: 0x0b60b4, red: 0xec462f, light: 0xc4e2f4, white: 0xffffff, body: 0xf1f5f9 };
 const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.4, ...o });
@@ -143,7 +146,23 @@ function spin(g, amp) {
 
 const MODELS = { copier, toner, paper, wrench };
 
-export function scene3d(model, w, h) {
+// Ubah objek jadi gambar garis: bidang biru tua menutup garis di belakangnya, garis tepi terang tergambar bertahap
+function jadiGaris(root) {
+  const isi = new THREE.MeshBasicMaterial({ color: C.navy, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 1.5 });
+  const tinta = (color) => new LineMaterial({ color, linewidth: 4.5 });
+  const garis = tinta(C.light), aksen = tinta(0xffd21f);
+  const all = [], list = []; root.traverse((o) => o.isMesh && list.push(o)); root.traverse((o) => { if (o.isPointLight) o.visible = false; });
+  for (const o of list) {
+    const q = o.geometry.parameters, terang = o.material.isMeshBasicMaterial;
+    const g = q?.width ? new THREE.BoxGeometry(q.width, q.height, q.depth) : o.geometry;
+    const l = new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(g, 28)), terang ? aksen : garis);
+    l.userData.n = l.geometry.instanceCount;
+    o.add(l); o.material = isi; o.castShadow = o.receiveShadow = false; all.push(l);
+  }
+  return (t) => all.forEach((l, i) => { l.geometry.instanceCount = Math.ceil(l.userData.n * smooth((t - (i / all.length) * 0.7) / 0.5)); l.visible = l.geometry.instanceCount > 0; });
+}
+
+export function scene3d(model, w, h, { garis = false } = {}) {
   const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
   r.setSize(w, h, false);
   r.setClearColor(0, 0);
@@ -163,5 +182,7 @@ export function scene3d(model, w, h) {
   cam.lookAt(0, tall ? 0.1 : 0, 0);
   const m = MODELS[model]();
   s.add(m.root);
-  return { canvas: r.domElement, frame(t, dur) { m.frame(t, dur); r.render(s, cam); } };
+  const gambar = garis && jadiGaris(m.root);
+  if (garis) r.toneMapping = THREE.NoToneMapping;
+  return { canvas: r.domElement, frame(t, dur) { m.frame(t, dur); if (gambar) gambar(t); r.render(s, cam); } };
 }

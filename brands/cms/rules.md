@@ -9,20 +9,23 @@ Kalau berbeda dengan RARA_CMS_Memory_Log, Memory Log yang benar.
 |---|---|---|
 | Deep navy | `#022B59` | Latar gelap, teks di latar terang |
 | Corporate blue | `#0B60B4` | Bidang utama, ikon |
-| Red CMS | `#EC462F` | Satu aksen per layar |
+| Kuning | `#FFD21F` | Aksen utama video: kata kunci, stabilo, garis |
+| Red CMS | `#EC462F` | Label kecil dan logo |
 | Light blue | `#C4E2F4` | Latar subtitle dan kartu |
 | Putih | `#FFFFFF` | Teks di atas navy atau biru |
 | Gray 100 | `#F1F5F9` | Latar terang |
 | Hijau | `#60B40B` | Hanya tombol WhatsApp |
 
 - Navy dan biru dominan.
+- Kuning ditambahkan 22 Desember 2026, warnanya diambil dari story CMS yang sudah tayang. Satu kata atau frasa kuning per layar.
+- Teks kuning hanya di atas navy atau biru. Di latar terang, pakai kuning sebagai stabilo di belakang teks navy.
 - Merah tidak untuk teks kecil: kontrasnya 3,7 di atas navy dan 3,8 di atas putih. Pakai untuk angka atau kata besar, garis, dan ikon.
 
 ## Font dan teks
 
 - Poppins untuk judul, isi, dan subtitle. Dikonfirmasi 22 Desember 2026.
-- Subtitle selalu ada, maksimal dua baris, navy di atas biru muda.
-- Tanpa glow, outline, atau bayangan tebal.
+- Subtitle selalu ada, maksimal dua baris. Warnanya mengikuti gaya video (`assets/motion/README.md`); default navy di atas biru muda.
+- Tanpa glow, outline, atau bayangan tebal. Pengecualian: gaya `stiker`, yang meniru story CMS.
 
 ## Logo
 

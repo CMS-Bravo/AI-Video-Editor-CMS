@@ -1,6 +1,7 @@
 // CMS Motion Kit, konsep "Scan & Cetak".
 // Tiap klip: { dur, props, build(el, props) => frame(t, dur) }. Semua posisi dihitung dari t, jadi render selalu sama.
 import { scene3d } from './kit3d.js';
+import { daftarkan } from './gaya.js';
 
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const out = (x) => 1 - Math.pow(1 - clamp(x), 4);
@@ -12,6 +13,9 @@ const h = (html) => { const d = document.createElement('div'); d.innerHTML = htm
 const BRAND = '/brands/cms/assets/';
 
 const ICON = {
+  toner: '<rect x="22" y="6" width="20" height="10" rx="3"/><rect x="17" y="16" width="30" height="42" rx="4"/><path d="M25 28h14v14H25z"/>',
+  kalender: '<rect x="8" y="12" width="48" height="44" rx="5"/><path d="M8 26h48M20 6v12M44 6v12M20 38h8M36 38h8"/>',
+  acara: '<path d="M8 12h48v30H8zM32 42v10M20 58l12-8 12 8M18 32l9-8 7 6 12-10"/>',
   sewa: '<rect x="14" y="8" width="36" height="16" rx="3"/><rect x="8" y="24" width="48" height="20" rx="4"/><path d="M16 44v12h32V44M20 34h12"/>',
   jual: '<path d="M8 20 32 8l24 12v24L32 56 8 44zM8 20l24 12 24-12M32 32v24"/>',
   service: '<path d="M40 10a14 14 0 0 0-13 19L9 47a6 6 0 0 0 8 8l18-18a14 14 0 0 0 19-15l-9 8-9-3-2-8z"/>',
@@ -32,6 +36,7 @@ function scanLine(el, html, css) {
   };
 }
 
+let nomor = 0;
 export const clips = {
   // ---------- Latar ----------
   latar: { dur: 6, props: {}, build(el) {
@@ -125,6 +130,7 @@ export const clips = {
   // baris: [{ mulai, selesai, teks }]; atau pakai --srt
   subtitle: { dur: 4, props: { y: 1330, baris: [{ mulai: 0.1, selesai: 2, teks: 'Mesin rusak di jam sibuk?' }, { mulai: 2, selesai: 3.9, teks: 'Teknisi kami bantu cek' }] }, build(el, p) {
     const n = h(`<div class="sub" style="top:${p.y}px"><div class="plate"></div></div>`), plate = n.firstChild; el.append(n);
+    if (p.kulit) { plate.style.cssText = p.kulit.plate; el.append(h(`<style>.k${++nomor} .w.on{background:none;color:inherit;${p.kulit.on}}</style>`)); n.classList.add(`k${nomor}`); }
     // Tiap potongan maksimal 5 kata supaya cepat terbaca; waktu kata dibagi menurut panjangnya.
     const parts = p.baris.flatMap((b) => {
       const w = b.teks.trim().split(/\s+/), k = Math.ceil(w.length / 5), len = (x) => x.length + 2, all = w.reduce((s, x) => s + len(x), 0);
@@ -139,7 +145,7 @@ export const clips = {
       const i = parts.findIndex((q) => t >= q[0].a && t < q.at(-1).b);
       if (i !== cur) { cur = i; plate.style.width = ''; plate.innerHTML = i < 0 ? '' : parts[i].map((w) => `<span class="w">${esc(w.x)}</span>`).join(' '); }
       n.style.visibility = i < 0 ? 'hidden' : 'visible'; if (i < 0) return;
-      if (!plate.style.width) { const r = document.createRange(); r.selectNodeContents(plate); plate.style.width = `${Math.ceil(r.getBoundingClientRect().width) + 56}px`; }
+      if (!plate.style.width) { const r = document.createRange(); r.selectNodeContents(plate); plate.style.width = `${Math.ceil(r.getBoundingClientRect().width) + parseFloat(getComputedStyle(plate).paddingLeft) * 2 + parseFloat(getComputedStyle(plate).borderLeftWidth) * 2 + 4}px`; }
       parts[i].forEach((w, k) => plate.children[k].classList.toggle('on', t >= w.a && t < w.b));
       const q = seg(t, parts[i][0].a, 0.18); plate.style.transform = `translateY(${14 * (1 - q)}px) scale(${0.96 + 0.04 * q})`;
     };
@@ -153,6 +159,8 @@ for (const [id, model, dur] of [['3d-mesin', 'copier', 5], ['3d-toner', 'toner',
     s.canvas.style.cssText = `position:absolute;left:${p.x}px;top:${p.y}px;width:${p.ukuran}px;height:${p.ukuran}px`;
     el.append(s.canvas); return (t, d) => s.frame(t, d);
   } };
+
+daftarkan(clips, { h, esc, seg, out, inn, io, clamp, icon, WA, BRAND, scene3d, scanLine, subtitle: clips.subtitle });
 
 // Susun banyak klip di satu garis waktu: [{ klip, mulai, dur, props }]
 let layers = [];

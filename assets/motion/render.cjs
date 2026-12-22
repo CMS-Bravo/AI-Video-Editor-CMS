@@ -53,13 +53,13 @@ const srt = (f) => {
     list = [{ klip: what, dur, props }];
   }
   const total = await page.evaluate((l) => load(l), list.map(inline));
-  const ext = path.extname(outFile), shot = (t) => page.evaluate((x) => seek(x), t).then(() => page.screenshot({ omitBackground: true, type: 'png' }));
+  const ext = path.extname(outFile), shot = (t) => page.evaluate((x) => seek(x), t).then(() => page.screenshot(ext === '.mp4' ? { type: 'jpeg', quality: 96 } : { omitBackground: true, type: 'png' }));
   fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
   if (ext === '.png') fs.writeFileSync(outFile, await shot(Number(opt.saat ?? total / 2)));
   else {
     const codec = { '.mov': ['-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le', '-vendor', 'apl0'], '.webm': ['-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '0', '-crf', '24', '-row-mt', '1'], '.mp4': ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-movflags', '+faststart'] }[ext];
     if (!codec) die(`Format tidak didukung: ${ext}`);
-    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'png', '-framerate', FPS, '-i', '-', ...codec, outFile], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', ext === '.mp4' ? 'mjpeg' : 'png', '-framerate', FPS, '-i', '-', ...codec, outFile], { stdio: ['pipe', 'inherit', 'inherit'] });
     const n = Math.round(total * FPS);
     for (let i = 0; i < n; i++) if (!ff.stdin.write(await shot(i / FPS))) await once(ff.stdin, 'drain');
     ff.stdin.end();
