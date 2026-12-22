@@ -1,0 +1,111 @@
+{
+ "schema": 2,
+ "slug": "cms",
+ "name": "CV Cipta Multi Solution",
+ "description": "Sewa, jual, service, sparepart, dan consumable mesin fotocopy untuk kantor dan instansi (B2B), Depok, sejak 2011",
+ "language": "id",
+ "colors": {
+  "primary": "#022B59",
+  "accent": "#EC462F",
+  "light": "#FFFFFF",
+  "text_on_primary": "#FFFFFF",
+  "text_on_accent": "#000000",
+  "extra": {
+   "blue": "#0B60B4",
+   "marker": "#C4E2F4",
+   "ink": "#022B59",
+   "muted": "#F1F5F9",
+   "heading_dark": "#242424",
+   "button_blue": "#084A7C",
+   "button_green": "#60B40B"
+  }
+ },
+ "fonts": {
+  "heading": {
+   "family": "Poppins",
+   "weights": [
+    600,
+    700,
+    800
+   ],
+   "source": "google"
+  },
+  "body": {
+   "family": "Poppins",
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "source": "google"
+  }
+ },
+ "logos": {
+  "on_dark": "assets/cms-logo-on-dark.png",
+  "on_light": "assets/cms-logo-on-light.png",
+  "mark_on_dark": "assets/cms-mark-on-dark.png",
+  "mark_on_light": "assets/cms-mark-on-light.png"
+ },
+ "lut": null,
+ "tagline": "Pusat Mesin Fotocopy",
+ "guide": null,
+ "rules": "rules.md",
+ "styles": {
+  "default": "marker",
+  "allowed": [
+   "marker",
+   "brand",
+   "minimal"
+  ]
+ },
+ "subtitles_default": "plate",
+ "motion": null,
+ "tone": {
+  "preset": "expert"
+ },
+ "voice": "Ramah, konsultatif, amanah, dan profesional. Tidak hard-selling. Default Anda/kami; kamu/kami hanya untuk edukasi ringan.",
+ "forbidden_imagery": [
+  "logo atau nama klien tanpa izin",
+  "unit rekondisi yang ditampilkan sebagai unit baru",
+  "stock footage generik",
+  "efek glitch"
+ ],
+ "forbidden_imagery_en": [
+  "client logos or names without permission",
+  "refurbished units shown as new",
+  "generic stock footage",
+  "glitch effects"
+ ],
+ "cta_library": "cta.md",
+ "asset_verdicts": null,
+ "approver": "brand owner (to confirm)",
+ "account": "business",
+ "music_policy": "do not burn in without a commercial license; pick the track in the app when publishing",
+ "memes_policy": "strict",
+ "inserts": {},
+ "brandbook": [],
+ "fonts_found": null,
+ "examples": [],
+ "derived": [],
+ "created": "2026-12-22",
+ "updated": "2026-12-22",
+ "last_used": null,
+ "cta": {
+  "site": "ciptamultisolution.com",
+  "handle": "WhatsApp 0812-1000-8595",
+  "code_word": null
+ },
+ "forbidden_words": [
+  "paling murah",
+  "100% bebas macet",
+  "terbaik se-Indonesia",
+  "distributor resmi",
+  "gratis pengiriman",
+  "gue",
+  "lo"
+ ],
+ "unverified": [
+  "approver: belum dikonfirmasi",
+  "mark_on_dark dan mark_on_light: potongan logo resmi tanpa nama perusahaan"
+ ]
+}
